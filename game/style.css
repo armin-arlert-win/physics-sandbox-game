@@ -1,0 +1,79 @@
+/* Gravity Forge — layout and toolbar styling. Plain CSS, no external assets. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background: #10182b; color: #e8eefc;
+  -webkit-user-select: none; user-select: none;
+}
+#app { display: flex; flex-direction: column; width: 100%; height: 100%; }
+
+#topbar {
+  height: 56px; flex: 0 0 56px; display: flex; align-items: center; gap: 18px;
+  padding: 0 14px; background: linear-gradient(180deg, #1b2742, #141d33);
+  border-bottom: 2px solid #2c3d63; z-index: 5;
+}
+.brand { display: flex; align-items: baseline; gap: 8px; }
+.logo { color: #ffd23e; font-size: 24px; line-height: 1; }
+.title { font-size: 22px; font-weight: 900; letter-spacing: 2px; color: #fff; }
+.subtitle { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #8fb4ff; }
+.stats { display: flex; gap: 16px; margin-left: 12px; }
+.stat { font-size: 12px; letter-spacing: 1px; color: #9fb2d8; }
+.stat b { color: #ffd23e; font-size: 16px; margin-left: 4px; }
+.top-actions { margin-left: auto; display: flex; gap: 8px; }
+.top-actions button, .world-btn {
+  background: #24365e; color: #e8eefc; border: 1px solid #3a5080;
+  border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.top-actions button:hover, .world-btn:hover { background: #2f4674; border-color: #5b7cc0; }
+
+#toolbar {
+  position: absolute; top: 56px; left: 0; bottom: 0; width: 168px; z-index: 4;
+  background: rgba(16, 24, 43, 0.94); border-right: 2px solid #2c3d63;
+  padding: 10px 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+}
+.tb-section {
+  font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #8fb4ff;
+  margin-top: 6px; padding-bottom: 3px; border-bottom: 1px solid #2c3d63;
+}
+.tool {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  background: #1b2742; color: #e8eefc; border: 2px solid #2c3d63; border-radius: 10px;
+  padding: 9px 10px; font-size: 14px; font-weight: 700; cursor: pointer; text-align: left;
+}
+.tool:hover { border-color: #5b7cc0; background: #223258; }
+.tool.selected { border-color: #ffd23e; background: #2a3a63; box-shadow: 0 0 0 1px #ffd23e inset; }
+.tool .icon { font-size: 20px; width: 24px; text-align: center; }
+.tool .key {
+  margin-left: auto; font-size: 10px; color: #8fa5cf; background: #10182b;
+  border: 1px solid #3a5080; border-radius: 4px; padding: 1px 5px;
+}
+.ball-icon { color: #ff5d73; } .box-icon { color: #ffb02e; } .plank-icon { color: #c98f4e; }
+.wheel-icon { color: #4ecdc4; } .chain-icon { color: #b8c4dc; } .sand-icon { color: #ffe08a; }
+.bomb-icon { color: #ff7a1a; } .grab-icon { color: #8fd0ff; } .erase-icon { color: #ff8fa3; }
+.world-btn { width: 100%; text-align: left; padding: 8px 10px; }
+#challenges { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12px; line-height: 1.35; }
+#challenges li { background: #141d33; border: 1px solid #2c3d63; border-radius: 8px; padding: 7px 8px; color: #c6d3ef; }
+#challenges li.done { border-color: #37c978; color: #b9f4cd; }
+#challenges li.done .chk { color: #37c978; }
+#challenges .chk { font-size: 14px; margin-right: 3px; }
+#challenges b { color: #ffd23e; }
+.hint { font-size: 11px; line-height: 1.5; color: #8fa5cf; margin-top: 8px; }
+.credit { margin-top: auto; font-size: 11px; line-height: 1.5; color: #6c7ea6; text-align: center; padding-top: 10px; }
+
+#stage { position: absolute; top: 56px; left: 168px; right: 0; bottom: 0; }
+#game { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+#toast {
+  position: absolute; left: 50%; top: 18px; transform: translateX(-50%);
+  background: rgba(16, 24, 43, 0.92); border: 2px solid #ffd23e; color: #ffe08a;
+  font-size: 17px; font-weight: 800; padding: 9px 18px; border-radius: 12px;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s; white-space: nowrap; z-index: 6;
+}
+#toast.show { opacity: 1; }
+#banner {
+  position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
+  font-size: 44px; font-weight: 900; letter-spacing: 3px; color: #ffd23e;
+  text-shadow: 0 4px 0 #7a4d00, 0 8px 24px rgba(0, 0, 0, 0.6);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 6; text-align: center;
+}
+#banner.show { opacity: 1; }

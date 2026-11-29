@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Forge — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">⬢</span>
+      <span class="title">GRAVITY FORGE</span>
+      <span class="subtitle">physics sandbox</span>
+    </div>
+    <div class="stats">
+      <span class="stat">SCORE <b id="score">0</b></span>
+      <span class="stat">PARTS <b id="parts">0</b></span>
+      <span class="stat">GRAVITY <b id="gravityLabel">Earth</b></span>
+    </div>
+    <div class="top-actions">
+      <button id="btnPause" title="Pause / resume (P)">⏸ Pause</button>
+      <button id="btnReset" title="Rebuild the demo scene (R)">↻ Reset</button>
+      <button id="btnClear" title="Clear all dynamic parts (C)">✕ Clear</button>
+    </div>
+  </header>
+
+  <aside id="toolbar">
+    <div class="tb-section">BUILD</div>
+    <button class="tool selected" data-tool="ball" title="Drop a bouncy ball (1)">
+      <span class="icon ball-icon">●</span><span class="tname">Ball</span><span class="key">1</span>
+    </button>
+    <button class="tool" data-tool="box" title="Drop a crate (2)">
+      <span class="icon box-icon">■</span><span class="tname">Crate</span><span class="key">2</span>
+    </button>
+    <button class="tool" data-tool="plank" title="Drag to place a wooden plank (3)">
+      <span class="icon plank-icon">▬</span><span class="tname">Plank</span><span class="key">3</span>
+    </button>
+    <button class="tool" data-tool="wheel" title="Drop a rolling wheel (4)">
+      <span class="icon wheel-icon">◉</span><span class="tname">Wheel</span><span class="key">4</span>
+    </button>
+    <button class="tool" data-tool="chain" title="Drag to hang a chain (5)">
+      <span class="icon chain-icon">⛓</span><span class="tname">Chain</span><span class="key">5</span>
+    </button>
+    <button class="tool" data-tool="sand" title="Hold to pour sand (6)">
+      <span class="icon sand-icon">⁙</span><span class="tname">Sand</span><span class="key">6</span>
+    </button>
+    <div class="tb-section">PLAY</div>
+    <button class="tool" data-tool="bomb" title="Click to detonate (7)">
+      <span class="icon bomb-icon">✹</span><span class="tname">Bomb</span><span class="key">7</span>
+    </button>
+    <button class="tool" data-tool="grab" title="Drag parts around (8)">
+      <span class="icon grab-icon">✋</span><span class="tname">Grab</span><span class="key">8</span>
+    </button>
+    <button class="tool" data-tool="erase" title="Click a part to remove it (9)">
+      <span class="icon erase-icon">⌫</span><span class="tname">Erase</span><span class="key">9</span>
+    </button>
+    <div class="tb-section">WORLD</div>
+    <button class="world-btn" id="btnGravity" title="Cycle gravity: Earth → Moon → Zero-G → Flip (G)">🌍 Gravity: Earth</button>
+    <button class="world-btn" id="btnWind" title="Toggle wind (W)">🍃 Wind: Off</button>
+    <button class="world-btn" id="btnQuake" title="Shake the world (Q)">🌋 Quake!</button>
+    <div class="tb-section">CHALLENGES</div>
+    <ul id="challenges">
+      <li id="ch-sky"><span class="chk">○</span> Sky Tower — touch the ★ line</li>
+      <li id="ch-demo"><span class="chk">○</span> Demolition — knock down 5 targets <b id="demoCount">0/5</b></li>
+      <li id="ch-bridge"><span class="chk">○</span> Bridge Gap — roll the wheel to the ⚑ flag</li>
+    </ul>
+    <div class="hint">
+      Drag on the canvas to build.<br>
+      Scroll = change size.<br>
+      Right-drag = grab anything.
+    </div>
+    <div class="credit">An original sandbox.<br>Build it. Break it. Rebuild it.</div>
+  </aside>
+
+  <main id="stage">
+    <canvas id="game"></canvas>
+    <div id="toast"></div>
+    <div id="banner"></div>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
